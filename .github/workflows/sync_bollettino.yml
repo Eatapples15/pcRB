@@ -12,10 +12,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.12'
       - run: pip install requests
       - name: Esecuzione Script Master (Oggi e Domani)
         run: python update_bollettino.py
@@ -24,5 +24,6 @@ jobs:
           git config --global user.name "WebSOR-Bot"
           git config --global user.email "bot@pcbasilicata.it"
           git add *.geojson
-          git commit -m "Update Allerta Live e Domani" || echo "No changes"
+          git commit -m "Update Allerta Live e Domani" || { echo "No changes"; exit 0; }
+          git pull --rebase
           git push

@@ -4,7 +4,7 @@ import sys
 
 # --- CONFIGURAZIONE ---
 URL_GEOMETRIE = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_R_17_municipalities.geojson"
-URL_BOLLETTINO = "https://raw.githubusercontent.com/Eatapples15/allerte_bollettino_basilicata/main/dati_bollettino.json"
+URL_BOLLETTINO = "https://raw.githubusercontent.com/Eatapples15/dati-bollettino-basilicata/main/dati_bollettino.json"
 
 # Mapping Zone BASI
 MAPPING_ZONE = {
@@ -18,7 +18,7 @@ def run_sync():
     base_geo = r_geo.json()
 
     print("📡 Recupero bollettino...")
-    r_alert = requests.get(URL_BOLLETTINO)
+    r_alert = requests.get(URL_BOLLETTINO, timeout=60)
     alert_data = r_alert.json()
 
     # Generiamo i due file: oggi (live) e domani
